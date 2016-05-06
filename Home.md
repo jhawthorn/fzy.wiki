@@ -2,6 +2,8 @@
 
 ## Examples
 
+Here are some scripts people have built with fzy. Please feel free to add your own.
+
 ### Search for a gem and open a new tmux window in its directory
 ```
 #!/bin/sh
