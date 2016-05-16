@@ -27,3 +27,9 @@ GEM=$(bundle list | cut -f 4 -d' ' | fzy)
 DESTINATION=$(bundle show $GEM)
 tmux new-window -c "$DESTINATION" -n "$GEM"
 ```
+
+### Select some text to add to the clipboard
+
+```
+alias fzyank='fzy | xclip'
+```
