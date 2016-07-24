@@ -33,3 +33,22 @@ tmux new-window -c "$DESTINATION" -n "$GEM"
 ```
 alias fzyank='fzy | xclip'
 ```
+
+### Zsh: Insert fuzzy-found paths directly into the shell command line
+
+Based on snippet from [selecta's EXAMPLES.md](https://github.com/garybernhardt/selecta/blob/master/EXAMPLES.md#zsh-insert-fuzzy-found-paths-directly-into-the-shell-command-line)
+
+```
+function insert-fzy-path-in-command-line() {
+        local selected_path
+        echo # Run fzy underneath the current prompt
+        selected_path=$(ag . -l -g '' | fzy) || return
+        LBUFFER="$LBUFFER${(q)selected_path} " # ${(q)VAR} shell-escapes the string
+        zle reset-prompt
+}
+zle -N insert-fzy-path-in-command-line
+
+unsetopt flowcontrol # By default, ^S freezes terminal output, only needed if keybinding is ^S
+bindkey "^S" "insert-fzy-path-in-command-line"
+
+```
