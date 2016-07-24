@@ -6,7 +6,7 @@ Here are some scripts people have built using fzy. Please feel free to add your 
 
 ### Search for a file and open it in vim
 
-```
+``` sh
 FILE=$(ag -l -g '' | fzy) && vim "$FILE"
 ```
 
@@ -14,14 +14,14 @@ FILE=$(ag -l -g '' | fzy) && vim "$FILE"
 
 This has to be a shell function (not script file) in order to use `cd`
 
-```
+``` sh
 fcd(){
   cd "$(find -type d | fzy)"
 }
 ```
 
 ### Search for a gem and open a new tmux window in its directory
-```
+``` sh
 #!/bin/sh
 GEM=$(bundle list | cut -f 4 -d' ' | fzy)
 DESTINATION=$(bundle show $GEM)
@@ -30,7 +30,7 @@ tmux new-window -c "$DESTINATION" -n "$GEM"
 
 ### Select some text to add to the clipboard
 
-```
+``` sh
 alias fzyank='fzy | xclip'
 ```
 
@@ -38,7 +38,7 @@ alias fzyank='fzy | xclip'
 
 Based on snippet from [selecta's EXAMPLES.md](https://github.com/garybernhardt/selecta/blob/master/EXAMPLES.md#zsh-insert-fuzzy-found-paths-directly-into-the-shell-command-line)
 
-```
+``` zsh
 function insert-fzy-path-in-command-line() {
         local selected_path
         echo # Run fzy underneath the current prompt
