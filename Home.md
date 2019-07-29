@@ -19,6 +19,15 @@ fcd(){
   cd "$(find -type d | fzy)"
 }
 ```
+## cd into a directory by keyword
+
+Filter the directory to match the first keyword
+
+```zsh
+f(){
+  cd "$(find -type d -iname "*$1*" | fzy)"
+}
+```
 
 ### Search for a gem and open a new tmux window in its directory
 ``` sh
