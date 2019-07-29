@@ -52,3 +52,25 @@ unsetopt flowcontrol # By default, ^S freezes terminal output, only needed if ke
 bindkey "^S" "insert-fzy-path-in-command-line"
 
 ```
+
+### Zsh: Insert fuzzy-found paths directly into the shell command line(Not dependent on **ag**)
+
+```zsh
+function history-fzy() {
+  local tac
+
+  if which tac > /dev/null; then
+    tac="tac"
+  else
+    tac="tail -r"
+  fi
+
+  BUFFER=$(history -n 1 | eval $tac | fzy --query "$LBUFFER")
+  CURSOR=$#BUFFER
+
+  zle reset-prompt
+}
+
+zle -N history-fzy
+bindkey '^r' history-fzy
+```
